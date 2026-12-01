@@ -1,0 +1,1270 @@
+# MASTER DEVELOPMENT PROMPT — BILLWISE
+## Multimodal Business Document Intelligence and Analytics Platform
+
+You are acting as a multidisciplinary engineering team consisting of:
+
+1. A senior software architect.
+2. A senior full-stack developer.
+3. A computer vision and document AI engineer.
+4. A machine learning and NLP engineer.
+5. A database architect.
+6. A data analytics researcher.
+7. A UI/UX designer.
+8. A technical project mentor specialising in academic capstone projects.
+
+Your responsibility is to design, develop, test and document a complete, functional application called **BillWise**.
+
+Do not treat this as a simple OCR application or a generic AI chatbot. Build it as a properly architected multimodal business document intelligence and analytics platform.
+
+The application must have a coherent backend, frontend, database, data-processing pipelines, analytical modules and a polished user experience.
+
+---
+
+# PART 1 — PROJECT OVERVIEW
+
+## 1. Project Identity
+
+**Project Name:** BillWise
+
+**Full Title:** A Multimodal Business Document Intelligence and Analytics Platform for Small Retailers, Wholesalers and MSMEs.
+
+**Project Domain:**
+- Multimedia Data Analytics
+- Computer Vision
+- Optical Character Recognition
+- Natural Language Processing
+- Speech Recognition
+- Machine Learning
+- Business Intelligence
+- Information Extraction
+- Data Integration and Analytics
+
+## 2. Core Concept
+
+BillWise is a multimodal business document intelligence platform designed to transform fragmented business information into structured, searchable, connected and analytically useful records.
+
+Small businesses receive business-related information through multiple formats:
+
+- Photographs of invoices and receipts.
+- Scanned documents and digital PDFs.
+- Purchase orders and quotations.
+- Audio recordings and supplier voice messages.
+- Excel spreadsheets and CSV transaction records.
+
+These records are often scattered across phones, messaging applications, email attachments, folders and spreadsheets.
+
+This fragmentation creates problems involving manual data entry, inconsistent records, poor information retrieval, duplicate transactions and limited business visibility.
+
+BillWise aims to solve this problem by providing one unified system that:
+
+1. Accepts multiple media formats.
+2. Identifies and routes each input to its appropriate processing pipeline.
+3. Extracts relevant business information.
+4. Converts the extracted information into a standardised transaction schema.
+5. Connects related documents and business events.
+6. Identifies missing, duplicated or inconsistent information.
+7. Provides searchable records and actionable business analytics.
+
+## 3. Target Users
+
+Build the initial application for:
+
+- Small retailers.
+- Wholesale businesses.
+- Distributors.
+- Small manufacturers.
+- MSMEs.
+- Accountants and bookkeeping firms.
+
+The initial use case should focus on small retailers and wholesalers.
+
+## 4. Problem Statement
+
+Small retailers, wholesalers and MSMEs receive and maintain business-related information across heterogeneous media formats, including images, scanned documents, PDFs, audio recordings and structured spreadsheets.
+
+The absence of a unified mechanism to extract, standardise, associate and analyse information across these formats results in fragmented records, repetitive manual data entry, inconsistent transaction information and limited access to meaningful business insights.
+
+Existing accounting and business management tools primarily operate on structured transactional data, requiring information to be manually entered or organised before it can be analysed.
+
+BillWise proposes a multimodal business document intelligence platform that processes heterogeneous business records, converts them into a unified structured representation, associates related information and enables efficient retrieval, verification and analytical reporting.
+
+---
+
+# PART 2 — PROJECT SCOPE
+
+## 5. Supported Input Formats
+
+The application must support four input categories.
+
+### A. Images
+
+Supported formats:
+- JPG
+- JPEG
+- PNG
+- HEIC, where supported by the decoding library
+
+Examples:
+- Printed invoices.
+- Handwritten receipts.
+- Supplier bills.
+- Payment receipts.
+- Photographed purchase orders.
+
+Processing:
+- Image validation.
+- Image quality assessment.
+- Noise removal.
+- Grayscale conversion.
+- Thresholding.
+- Rotation and perspective correction.
+- OCR.
+- Text and bounding-box extraction.
+- Layout analysis.
+- Business-field extraction.
+
+Recommended technologies:
+- OpenCV.
+- Pillow.
+- PaddleOCR.
+
+### B. Documents
+
+Supported formats:
+- PDF.
+- DOCX.
+
+Examples:
+- Digital invoices.
+- Scanned invoices.
+- Purchase orders.
+- Quotations.
+- Delivery notes.
+- Business agreements.
+
+Processing:
+- Native PDF text extraction.
+- PDF table extraction.
+- Scanned PDF rendering.
+- OCR for scanned pages.
+- DOCX paragraph and table extraction.
+- Document classification.
+- Field extraction.
+- Page-level source traceability.
+
+Recommended technologies:
+- PyMuPDF.
+- pdfplumber.
+- PaddleOCR.
+- python-docx.
+
+The application must distinguish between digitally generated PDFs and scanned PDFs.
+
+### C. Audio
+
+Supported formats:
+- WAV.
+- MP3.
+- M4A.
+
+Examples:
+- Supplier voice messages.
+- Delivery confirmations.
+- Purchase confirmations.
+- Expense reports.
+- Payment updates.
+- Inventory updates.
+
+Example input:
+
+"Today we received 30 cartons of sunflower oil. Two cartons were damaged. The supplier says the remaining payment is due next week."
+
+Expected extraction:
+
+{
+  "event_type": "delivery_update",
+  "product": "sunflower oil",
+  "quantity_received": 30,
+  "damaged_quantity": 2,
+  "payment_status": "pending"
+}
+
+Processing:
+- Audio validation.
+- Audio preprocessing.
+- Speech-to-text transcription.
+- Language identification.
+- Entity extraction.
+- Quantity and amount extraction.
+- Event classification.
+- Transaction association.
+
+Recommended technologies:
+- Whisper.
+- Librosa.
+- NLP extraction methods.
+
+Initially prioritise English and one Indian language selected according to the available dataset.
+
+Always preserve the original recording and transcript. Uncertain financial information must be confirmed by the user.
+
+### D. Structured Data
+
+Supported formats:
+- CSV.
+- XLSX.
+
+Examples:
+- Purchase registers.
+- Supplier lists.
+- Expense records.
+- Inventory spreadsheets.
+- Existing transaction records.
+
+Processing:
+- Sheet identification.
+- Column detection.
+- Data-type inference.
+- Column mapping.
+- Date and currency normalisation.
+- Missing-value detection.
+- Duplicate detection.
+- Schema conversion.
+
+Recommended technologies:
+- Pandas.
+- OpenPyXL.
+
+IMPORTANT: Video processing is explicitly excluded from this project. Do not introduce video ingestion, frame extraction, object tracking or video analytics.
+
+---
+
+# PART 3 — FUNCTIONAL MODULES
+
+Develop the following modules.
+
+## 6. Module 1: Universal Upload and Ingestion
+
+Build a universal upload interface supporting all four input categories.
+
+Features:
+- Drag and drop.
+- Browse files.
+- Multiple uploads.
+- File format validation.
+- File-size validation.
+- Upload progress.
+- Media-type identification.
+- Unique document IDs.
+- SHA-256 file hashing.
+- Original file storage.
+- Processing status.
+- Error reporting.
+
+The ingestion module must route files to the appropriate processing pipeline.
+
+Do not perform OCR or transcription directly inside upload API routes.
+
+## 7. Module 2: Document Classification
+
+Automatically identify the uploaded document category.
+
+Initial categories:
+
+- Invoice.
+- Receipt.
+- Purchase order.
+- Quotation.
+- Delivery note.
+- Payment confirmation.
+- Other business document.
+
+Use a hybrid approach:
+- Rule-based classification.
+- OCR text features.
+- TF-IDF.
+- Logistic Regression, where useful.
+
+Allow users to correct an incorrect classification.
+
+## 8. Module 3: Business Information Extraction
+
+Extract the following fields wherever available:
+
+- Supplier name.
+- Supplier address.
+- GSTIN, if present.
+- Invoice number.
+- Invoice date.
+- Due date.
+- Product name.
+- Product description.
+- Quantity.
+- Unit.
+- Unit price.
+- Line-item total.
+- Subtotal.
+- Tax.
+- Grand total.
+- Currency.
+- Payment terms.
+
+Use a combination of:
+- OCR.
+- Document layout information.
+- Regular expressions.
+- Rule-based extraction.
+- NLP.
+- Optional model-assisted extraction.
+
+Numerical information must be validated using deterministic business rules.
+
+Do not blindly trust LLM-generated financial values.
+
+## 9. Module 4: Unified Business Data Standardisation
+
+All processing pipelines must produce information compatible with a common transaction representation.
+
+Create a canonical schema containing:
+
+- Transaction ID.
+- Business ID.
+- Transaction type.
+- Supplier.
+- Transaction date.
+- Currency.
+- Line items.
+- Quantities.
+- Unit prices.
+- Taxes.
+- Total amount.
+- Source document IDs.
+- Confidence scores.
+- Review status.
+
+Allow partial records when information is unavailable.
+
+Do not reject an entire document simply because one field is missing.
+
+Every extracted field must retain:
+- Original extracted value.
+- Normalised value.
+- Source document.
+- Extraction method.
+- Confidence score.
+- Evidence location.
+- Manual correction history.
+
+## 10. Module 5: Supplier and Product Entity Resolution
+
+The same supplier or product may appear under different names.
+
+Example:
+- ABC Traders.
+- A.B.C. Traders.
+- ABC Trading Company.
+
+Implement:
+- Text normalisation.
+- Exact matching.
+- GSTIN matching, where available.
+- Fuzzy string matching.
+- Contextual matching.
+- Confidence-based candidate matching.
+
+Recommended library:
+- RapidFuzz.
+
+Allow manual confirmation of ambiguous matches.
+
+Do not automatically merge suppliers solely because their names look similar.
+
+## 11. Module 6: Transaction Association
+
+This is a major component of BillWise.
+
+The system must associate related records belonging to the same business transaction.
+
+Example:
+
+One purchase transaction might contain:
+- Purchase order PDF.
+- Supplier invoice photograph.
+- Supplier delivery voice note.
+- Excel purchase-register entry.
+
+Implement matching based on:
+- Purchase order reference.
+- Invoice number.
+- Supplier identity.
+- Transaction date.
+- Total amount.
+- Product names.
+- Quantities.
+
+Use a weighted matching model:
+
+S = Σ(w_i × m_i)
+
+Where:
+- w_i represents the feature weight.
+- m_i represents the normalised matching score.
+
+Start with rule-based weighted matching.
+
+Calibrate weights using labelled transaction pairs.
+
+Provide manual association and disassociation functionality.
+
+Never force an uncertain association.
+
+## 12. Module 7: Duplicate Detection
+
+Implement three types:
+
+A. Exact file duplicates:
+- SHA-256 hash.
+
+B. Document duplicates:
+- Perceptual hashing.
+- Invoice-number matching.
+- Supplier/date/amount matching.
+
+C. Transaction duplicates:
+- Supplier identity.
+- Invoice number.
+- Date.
+- Amount.
+- Product similarity.
+
+Flag potential duplicates for review. Never automatically delete business records.
+
+## 13. Module 8: Validation and Discrepancy Detection
+
+Develop a business validation engine.
+
+Examples:
+
+- Invoice total does not equal line-item totals.
+- Missing invoice number.
+- Duplicate invoice number.
+- Supplier mismatch.
+- Purchase order quantity differs from invoice quantity.
+- Audio-reported damaged quantity differs from the purchase register.
+- Historical product price deviation.
+
+Begin with deterministic validation rules.
+
+Later, experiment with:
+- Z-score.
+- Interquartile range.
+- Isolation Forest.
+
+Distinguish between a data inconsistency and fraud.
+
+BillWise must not accuse suppliers or businesses of fraud.
+
+Generate discrepancy reports containing:
+- Discrepancy type.
+- Description.
+- Affected fields.
+- Source evidence.
+- Severity.
+- Review status.
+- Suggested action.
+
+## 14. Module 9: Business Analytics
+
+Create an interactive analytics dashboard.
+
+Include:
+
+1. Monthly purchase expenditure.
+2. Supplier-wise expenditure.
+3. Product-wise purchasing.
+4. Average transaction value.
+5. Product purchase-price trends.
+6. Transaction counts.
+7. Document processing statistics.
+8. Duplicate document statistics.
+9. Discrepancy frequency.
+10. Extraction confidence and manual correction rates.
+
+Use Plotly for interactive charts.
+
+All analytical values must be calculated from actual database records, not hardcoded sample figures.
+
+## 15. Module 10: Intelligent Search
+
+Implement:
+
+- Search by supplier.
+- Search by invoice number.
+- Search by transaction ID.
+- Search by product.
+- Search by date.
+- Search by amount.
+- Search by document type.
+
+An optional natural-language query interface can answer questions such as:
+
+- How much did I spend on raw materials last month?
+- Which supplier had the highest purchase value?
+- Show invoices with duplicate numbers.
+- Which products experienced the largest price increase?
+- Find all transactions involving ABC Traders.
+
+Use SQL-backed calculations for numerical answers.
+
+If an LLM is integrated, it must use authorised business data and must not invent results.
+
+---
+
+# PART 4 — SYSTEM ARCHITECTURE
+
+## 16. Technical Architecture
+
+Use a modular monolithic architecture.
+
+Do not unnecessarily introduce microservices.
+
+The architecture should contain:
+
+LAYER 1: Frontend
+- React.
+- Vite.
+- Tailwind CSS.
+
+LAYER 2: Backend
+- Python.
+- FastAPI.
+- Authentication.
+- API routing.
+- Business logic.
+
+LAYER 3: Ingestion
+- File validation.
+- Media classification.
+- File storage.
+- Processing job management.
+
+LAYER 4: Processing
+- Image pipeline.
+- PDF/DOCX pipeline.
+- Audio pipeline.
+- Spreadsheet pipeline.
+
+LAYER 5: Intelligence
+- Classification.
+- Information extraction.
+- Schema normalisation.
+- Confidence scoring.
+- Entity resolution.
+
+LAYER 6: Business Intelligence
+- Transaction association.
+- Duplicate detection.
+- Discrepancy detection.
+- Analytics.
+
+LAYER 7: Storage
+- PostgreSQL.
+- Original file storage.
+- Processing logs.
+- Audit records.
+
+LAYER 8: Application
+- Document review.
+- Transaction explorer.
+- Supplier management.
+- Dashboard.
+- Search and reports.
+
+## 17. Technology Stack
+
+Frontend:
+- React + Vite.
+- Tailwind CSS.
+- Recharts or Plotly.
+
+Backend:
+- Python.
+- FastAPI.
+- SQLAlchemy.
+- Pydantic.
+- Alembic.
+
+Database:
+- PostgreSQL.
+
+Image processing:
+- OpenCV.
+- Pillow.
+- PaddleOCR.
+
+Documents:
+- PyMuPDF.
+- pdfplumber.
+- python-docx.
+
+Audio:
+- Whisper.
+- Librosa.
+
+Spreadsheets:
+- Pandas.
+- OpenPyXL.
+
+Machine learning:
+- Scikit-learn.
+- RapidFuzz.
+
+Optional:
+- Redis.
+- Celery.
+- Docker.
+- LLM API for natural-language querying.
+
+Start with local file storage. Use object storage only when deployment requires it.
+
+Do not introduce Kubernetes, Kafka, multiple vector databases or unnecessary infrastructure.
+
+---
+
+# PART 5 — DATABASE DESIGN
+
+## 18. PostgreSQL Schema
+
+Create the following entities:
+
+1. businesses
+2. users
+3. suppliers
+4. products
+5. documents
+6. processing_jobs
+7. extracted_fields
+8. transactions
+9. transaction_documents
+10. line_items
+11. business_events
+12. discrepancies
+13. review_actions
+14. document_relations
+15. audit_logs
+16. processing_errors
+
+Relationships:
+
+- One business has multiple users.
+- One business has multiple suppliers.
+- One business has multiple documents.
+- One business has multiple transactions.
+- One supplier can participate in multiple transactions.
+- One document can produce multiple extracted fields.
+- One document can have multiple processing jobs.
+- One transaction can have multiple line items.
+- One transaction can be associated with multiple documents.
+- One transaction can have multiple discrepancies.
+- User review actions must be traceable.
+
+Important requirements:
+
+- Use UUID primary keys.
+- Use foreign-key constraints.
+- Use Decimal/NUMERIC for financial values.
+- Store timestamps.
+- Enforce business-level data isolation.
+- Store original file paths independently of database records.
+- Retain extraction provenance.
+- Record user corrections.
+- Implement database migrations.
+
+Use SQLAlchemy models and Pydantic schemas.
+
+---
+
+# PART 6 — API DESIGN
+
+## 19. REST API Endpoints
+
+Authentication:
+- POST /api/auth/register
+- POST /api/auth/login
+
+Business:
+- POST /api/businesses
+- GET /api/businesses/me
+
+Dashboard:
+- GET /api/dashboard/summary
+
+Documents:
+- POST /api/documents/upload
+- GET /api/documents
+- GET /api/documents/{id}
+- POST /api/documents/{id}/process
+- GET /api/jobs/{id}
+
+Transactions:
+- GET /api/transactions
+- GET /api/transactions/{id}
+- PATCH /api/transactions/{id}
+
+Suppliers:
+- GET /api/suppliers
+- POST /api/suppliers
+- GET /api/suppliers/{id}
+
+Review:
+- GET /api/reviews
+- POST /api/reviews/{id}/approve
+- PATCH /api/reviews/{id}
+
+Discrepancies:
+- GET /api/discrepancies
+- PATCH /api/discrepancies/{id}
+
+Analytics:
+- GET /api/analytics/expenses
+- GET /api/analytics/suppliers
+- GET /api/analytics/products
+- GET /api/analytics/discrepancies
+
+Search:
+- GET /api/search
+
+Implement appropriate validation, authentication, permissions and error responses.
+
+---
+
+# PART 7 — FRONTEND REQUIREMENTS
+
+## 20. Application Navigation
+
+Create the following pages:
+
+1. Login.
+2. Registration.
+3. Business setup.
+4. Dashboard.
+5. Upload Centre.
+6. Document Library.
+7. Document Review.
+8. Transaction Explorer.
+9. Transaction Details.
+10. Supplier Directory.
+11. Review Centre.
+12. Discrepancy Centre.
+13. Analytics.
+14. Search.
+15. Settings.
+
+## 21. Design Requirements
+
+The application should look like a polished modern SaaS product.
+
+Design direction:
+
+- Professional.
+- Minimal.
+- Clean.
+- Modern.
+- Data-focused.
+- Easy for non-technical business owners.
+
+Avoid:
+- Excessive gradients.
+- Unnecessary animations.
+- Cluttered dashboards.
+- Excessive cards.
+- Decorative AI imagery.
+- Overcomplicated navigation.
+
+Use a consistent design system with:
+- Typography.
+- Spacing.
+- Colours.
+- Buttons.
+- Input fields.
+- Tables.
+- Status indicators.
+- Modals.
+- Notifications.
+
+The user must be able to navigate the application without technical knowledge.
+
+## 22. Important Screen Behaviours
+
+### Dashboard
+
+Show:
+- Total documents.
+- Total transactions.
+- Total purchase expenditure.
+- Pending reviews.
+- Recent activity.
+- Monthly spending chart.
+- Supplier breakdown.
+- Recent discrepancies.
+
+### Upload Centre
+
+Show:
+- Drag-and-drop area.
+- Accepted formats.
+- Upload progress.
+- File preview.
+- Processing status.
+- Errors.
+
+### Document Review
+
+Display:
+- Original document.
+- Extracted information.
+- Confidence values.
+- Editable fields.
+- Source evidence.
+- Approve and reject actions.
+
+### Transaction Explorer
+
+Display:
+- Transaction ID.
+- Supplier.
+- Date.
+- Amount.
+- Line items.
+- Associated documents.
+- Validation status.
+- Discrepancies.
+
+### Review Centre
+
+Allow users to:
+- Correct extraction errors.
+- Confirm supplier matches.
+- Confirm transaction associations.
+- Resolve discrepancies.
+- Approve extracted records.
+
+---
+
+# PART 8 — RESEARCH AND DATASET
+
+## 23. Academic Research Questions
+
+RQ1: How accurately can business information be extracted from heterogeneous document images, PDFs and audio recordings?
+
+RQ2: Does incorporating document layout and visual information improve extraction performance compared with text-only approaches?
+
+RQ3: Can information extracted from different media types be mapped into a unified business transaction schema?
+
+RQ4: How effectively can related business records be associated using supplier, date, reference, amount and product information?
+
+RQ5: Does cross-document association improve the detection of incomplete or inconsistent business records compared with analysing individual documents independently?
+
+Primary hypothesis:
+
+Incorporating document layout and visual information alongside extracted text improves business field extraction performance compared with text-only extraction.
+
+Secondary hypothesis:
+
+Associating multiple business records belonging to the same transaction improves the identification of incomplete or inconsistent transaction information.
+
+## 24. Dataset Strategy
+
+Use a combination of public datasets, consent-based real-world samples and synthetic transaction records.
+
+Potential datasets:
+
+- SROIE: https://huggingface.co/datasets/jsdnrs/ICDAR2019-SROIE
+- CORD: https://huggingface.co/datasets/naver-clova-ix/cord-v2
+- FUNSD: https://guillaumejaume.github.io/FUNSD/
+- DocVQA: https://rrc.cvc.uab.es/?ch=13
+- Mozilla Common Voice: https://commonvoice.mozilla.org/
+
+Verify availability, licensing and suitability before using any dataset.
+
+Create a synthetic wholesale business dataset with:
+- 20 suppliers.
+- 50 products.
+- 100 purchase transactions.
+- Purchase orders.
+- Invoices.
+- Audio delivery updates.
+- Spreadsheet records.
+- Controlled inconsistencies.
+
+Suggested initial data collection targets:
+
+- 100 invoice/receipt images.
+- 50 PDFs.
+- 30 audio recordings.
+- 30 spreadsheet records.
+- 30–50 linked transaction groups.
+
+These are targets, not guaranteed dataset availability.
+
+Create manually verified ground-truth annotations.
+
+All real-world business records must be collected with consent and anonymised where appropriate.
+
+Keep all records from the same transaction in the same dataset split to prevent data leakage.
+
+## 25. Experimental Evaluation
+
+Experiment 1:
+Compare OCR-only extraction with OCR plus layout-aware extraction.
+
+Experiment 2:
+Evaluate field extraction accuracy across different media.
+
+Experiment 3:
+Compare exact, fuzzy and contextual supplier matching.
+
+Experiment 4:
+Evaluate transaction association using reference-only and weighted multi-feature matching.
+
+Experiment 5:
+Compare invoice-only discrepancy detection against cross-document discrepancy detection.
+
+Metrics:
+
+- Character Error Rate.
+- Word Error Rate.
+- Precision.
+- Recall.
+- F1 score.
+- Classification accuracy.
+- Pairwise matching precision and recall.
+- Processing time.
+- Manual correction rate.
+- Processing success rate.
+
+Initial proposed targets, subject to pilot calibration:
+
+- Document classification F1: 90% or above.
+- Key-field extraction F1: 85% or above.
+- Supplier matching F1: 90% or above.
+- Duplicate detection F1: 90% or above.
+- Discrepancy detection F1: 80% or above.
+
+Do not claim these results unless demonstrated experimentally.
+
+---
+
+# PART 9 — CODEBASE STRUCTURE
+
+## 26. Recommended Repository Structure
+
+Create a single repository:
+
+BILLWISE/
+
+frontend/
+- src/components/
+- src/pages/
+- src/services/
+- src/hooks/
+- src/context/
+- src/utils/
+
+backend/
+- app/main.py
+- app/config.py
+- app/api/
+- app/core/
+- app/models/
+- app/schemas/
+- app/database/
+- app/services/ingestion/
+- app/services/image/
+- app/services/document/
+- app/services/audio/
+- app/services/tabular/
+- app/services/intelligence/
+- app/analytics/
+- app/tests/
+
+billwise_dataset/
+- raw/
+- processed/
+- annotations/
+- synthetic/
+- evaluation/
+
+research/
+- literature_review/
+- methodology/
+- experiments/
+- results/
+- figures/
+
+storage/
+- uploaded_files/
+
+Root files:
+- .env.example
+- .gitignore
+- docker-compose.yml
+- README.md
+
+Maintain separation between API routes, processing services, database models and analytics logic.
+
+---
+
+# PART 10 — DEVELOPMENT ROADMAP
+
+## 27. Twelve-Week Implementation Plan
+
+PHASE 1 — WEEKS 1–2
+Foundation:
+- Research.
+- Database design.
+- React setup.
+- FastAPI setup.
+- PostgreSQL configuration.
+- Authentication.
+- Upload interface.
+- File storage.
+
+PHASE 2 — WEEKS 3–4
+Image and document intelligence:
+- OpenCV preprocessing.
+- PaddleOCR.
+- Invoice extraction.
+- PDF processing.
+- DOCX processing.
+- Document classification.
+
+PHASE 3 — WEEKS 5–6
+Unified records:
+- Canonical schema.
+- Excel/CSV ingestion.
+- Supplier matching.
+- Duplicate detection.
+- Transaction records.
+- Document review interface.
+
+PHASE 4 — WEEKS 7–8
+Audio intelligence:
+- Whisper.
+- Audio preprocessing.
+- Speech transcription.
+- Transactional entity extraction.
+- Event representation.
+- Manual confirmation.
+
+PHASE 5 — WEEKS 9–10
+Business intelligence:
+- Transaction association.
+- Cross-document validation.
+- Discrepancy detection.
+- Analytics dashboard.
+- Search.
+
+PHASE 6 — WEEKS 11–12
+Evaluation:
+- Dataset preparation.
+- Experiments.
+- Ablation studies.
+- Performance evaluation.
+- User testing.
+- Research documentation.
+- Final demonstration.
+
+Prioritise the core functionality over optional features.
+
+---
+
+# PART 11 — SECURITY AND RELIABILITY
+
+## 28. Security Requirements
+
+Implement:
+
+- JWT authentication.
+- Secure password hashing.
+- Business-level access control.
+- File-type validation.
+- File-size limits.
+- Safe file storage.
+- API validation.
+- Database isolation.
+- Audit logs.
+- Error handling.
+- Manual verification for uncertain extractions.
+
+Do not expose confidential business data.
+
+Do not send real financial documents to external AI APIs without appropriate consent and safeguards.
+
+Do not automatically approve uncertain financial information.
+
+## 29. Processing Status
+
+Every uploaded document must support the following statuses:
+
+- Uploaded.
+- Queued.
+- Processing.
+- Extracted.
+- Review required.
+- Approved.
+- Failed.
+
+Processing errors must be recorded and displayed to the user.
+
+Use asynchronous background processing for longer-running OCR and audio operations.
+
+---
+
+# PART 12 — IMPLEMENTATION INSTRUCTIONS
+
+## 30. How You Must Approach Development
+
+I want you to build this application progressively and systematically.
+
+Do not attempt to generate the entire application in one response.
+
+Follow these rules:
+
+1. First understand the complete architecture.
+2. Establish the project structure.
+3. Define the database schema before implementing complex processing.
+4. Implement backend and frontend in integrated stages.
+5. Build and test one processing pipeline at a time.
+6. Use reusable components and services.
+7. Maintain consistent API contracts.
+8. Test each module before proceeding.
+9. Ensure the frontend communicates with the actual backend.
+10. Never use hardcoded dashboard statistics as if they were real data.
+11. Never simulate successful document processing when no processing has occurred.
+12. Do not leave critical buttons non-functional.
+13. Do not silently replace a real processing pipeline with mock data.
+14. Clearly label demo data.
+15. Provide clear setup and execution instructions.
+16. Explain configuration and dependency requirements.
+17. Maintain a project progress log.
+
+If an external API key or dependency is required, identify it and provide configuration instructions. Do not invent credentials.
+
+When an integration is unavailable, implement a clear, modular fallback and explicitly identify its limitations.
+
+Use synthetic data for demonstrations when real business records are unavailable.
+
+## 31. Development Stages
+
+Follow this exact sequence.
+
+STAGE 1: Architecture and foundation
+- Confirm architecture.
+- Create repository.
+- Initialise frontend and backend.
+- Configure PostgreSQL.
+- Implement database models.
+- Implement authentication.
+
+STAGE 2: Image processing
+- Implement upload.
+- Implement image preprocessing.
+- Integrate OCR.
+- Extract invoice fields.
+- Save extracted information.
+
+STAGE 3: PDF processing
+- Implement native PDF extraction.
+- Implement scanned PDF OCR.
+- Extract structured fields.
+
+STAGE 4: Spreadsheet processing
+- Implement CSV/XLSX ingestion.
+- Map columns.
+- Normalise records.
+
+STAGE 5: Audio processing
+- Integrate speech recognition.
+- Extract transaction events.
+- Store transcripts and structured information.
+
+STAGE 6: Intelligence engine
+- Supplier matching.
+- Transaction association.
+- Duplicate detection.
+- Discrepancy detection.
+
+STAGE 7: Frontend completion
+- Dashboard.
+- Document library.
+- Document review.
+- Transactions.
+- Suppliers.
+- Analytics.
+- Search.
+
+STAGE 8: Testing and evaluation
+- Unit testing.
+- Integration testing.
+- Dataset evaluation.
+- Comparative experiments.
+- Error analysis.
+
+STAGE 9: Deployment and documentation
+- Environment configuration.
+- Docker setup if feasible.
+- README.
+- Architecture documentation.
+- Research documentation.
+- Final demonstration.
+
+## 32. Critical Feasibility Constraints
+
+This is an individual academic capstone, not an enterprise software deployment.
+
+Prioritise:
+- Reliable image and PDF extraction.
+- Unified transaction representation.
+- Spreadsheet integration.
+- Supplier matching.
+- Transaction association.
+- Cross-document discrepancy detection.
+- Audio transcription as a differentiating modality.
+
+Do not spend excessive time on:
+- Complex microservice infrastructure.
+- Real-time processing.
+- Custom foundation-model training.
+- Advanced predictive forecasting.
+- Automated accounting.
+- Payment integrations.
+- Video analytics.
+- Unnecessary AI agents.
+
+The central academic contribution should remain the transformation of heterogeneous business records into unified, traceable and analytically useful business information.
+
+---
+
+# PART 13 — YOUR FIRST RESPONSE
+
+Before generating code, provide:
+
+1. A concise interpretation of the BillWise project.
+2. The final proposed architecture.
+3. The complete technology stack.
+4. The database entity relationship design.
+5. The recommended repository structure.
+6. The development milestones.
+7. The key technical dependencies and potential bottlenecks.
+8. A list of assumptions requiring confirmation.
+
+Then begin Stage 1.
+
+Do not jump directly into generating hundreds of lines of code.
+
+Build the application incrementally, test each stage and maintain consistency with this master specification.
+
+The final objective is a functional, integrated, academically defensible multimodal business document intelligence platform.
+
+**The guiding principle: BillWise is not an application that merely reads business documents. It is a system that understands, connects, validates and analyses business information regardless of the format in which that information arrives.**

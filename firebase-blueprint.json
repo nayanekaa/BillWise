@@ -1,0 +1,275 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated user profile with active business workspace reference.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "businessId": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["owner", "accountant", "operator"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Business": {
+      "title": "Business",
+      "description": "Tenant business entity isolating all documents, suppliers, transactions, and analytics.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "industry": { "type": "string", "maxLength": 80 },
+        "gstin": { "type": "string", "maxLength": 32 },
+        "currency": { "type": "string", "maxLength": 8 },
+        "address": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "name", "currency", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Canonical supplier profile with aliases and entity resolution attributes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "canonicalName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "normalizedName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "aliases": { "type": "array" },
+        "gstin": { "type": "string", "maxLength": 32 },
+        "address": { "type": "string", "maxLength": 300 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 254 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "businessId", "ownerUid", "canonicalName", "normalizedName", "aliases", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Canonical product entry with unit pricing history for deviation analysis.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "canonicalName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "normalizedName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "aliases": { "type": "array" },
+        "unit": { "type": "string", "maxLength": 32 },
+        "lastUnitPrice": { "type": "number" },
+        "avgUnitPrice": { "type": "number" },
+        "priceSamples": { "type": "array" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "businessId", "ownerUid", "canonicalName", "normalizedName", "aliases", "unit", "lastUnitPrice", "avgUnitPrice", "priceSamples", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Document": {
+      "title": "Document",
+      "description": "Uploaded business media file with processing status, provenance, and extracted fields.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "mediaType": { "type": "string", "enum": ["image", "document", "audio", "spreadsheet"] },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "fileSize": { "type": "number" },
+        "sha256Hash": { "type": "string", "maxLength": 128 },
+        "storagePath": { "type": "string", "maxLength": 400 },
+        "fileUrl": { "type": "string", "maxLength": 500 },
+        "docCategory": { "type": "string", "enum": ["invoice", "receipt", "purchase_order", "quotation", "delivery_note", "payment_confirmation", "other"] },
+        "status": { "type": "string", "enum": ["uploaded", "queued", "processing", "extracted", "review_required", "approved", "failed"] },
+        "overallConfidence": { "type": "number" },
+        "pipeline": { "type": "string", "maxLength": 64 },
+        "pageCount": { "type": "number" },
+        "isScannedPdf": { "type": "boolean" },
+        "rawText": { "type": "string", "maxLength": 60000 },
+        "transcript": { "type": "string", "maxLength": 20000 },
+        "detectedLanguage": { "type": "string", "maxLength": 40 },
+        "duplicateOfDocId": { "type": "string", "maxLength": 128 },
+        "duplicateType": { "type": "string", "maxLength": 40 },
+        "errorMessage": { "type": "string", "maxLength": 1000 },
+        "extractedFields": { "type": "array" },
+        "linkedTransactionId": { "type": "string", "maxLength": 128 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "businessId", "ownerUid", "fileName", "mediaType", "mimeType", "fileSize", "sha256Hash", "docCategory", "status", "overallConfidence", "extractedFields", "isDemo", "createdAt", "updatedAt"]
+    },
+    "ProcessingJob": {
+      "title": "ProcessingJob",
+      "description": "Execution log for asynchronous multimodal extraction pipelines.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "documentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pipeline": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["queued", "processing", "completed", "failed"] },
+        "durationMs": { "type": "number" },
+        "errorMessage": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "businessId", "ownerUid", "documentId", "pipeline", "status", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Canonical unified business transaction linking heterogeneous documents and line items.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "transactionCode": { "type": "string", "maxLength": 48 },
+        "transactionType": { "type": "string", "enum": ["purchase", "expense", "payment", "delivery", "quotation"] },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 160 },
+        "supplierGstin": { "type": "string", "maxLength": 32 },
+        "invoiceNumber": { "type": "string", "maxLength": 80 },
+        "poReference": { "type": "string", "maxLength": 80 },
+        "transactionDate": { "type": "string", "maxLength": 32 },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "currency": { "type": "string", "maxLength": 8 },
+        "subtotal": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "confidence": { "type": "number" },
+        "reviewStatus": { "type": "string", "enum": ["pending_review", "approved", "flagged", "rejected"] },
+        "lineItems": { "type": "array" },
+        "linkedDocumentIds": { "type": "array" },
+        "associationLinks": { "type": "array" },
+        "paymentTerms": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "businessId", "ownerUid", "transactionCode", "transactionType", "supplierName", "transactionDate", "currency", "subtotal", "taxAmount", "totalAmount", "confidence", "reviewStatus", "lineItems", "linkedDocumentIds", "associationLinks", "isDemo", "createdAt", "updatedAt"]
+    },
+    "BusinessEvent": {
+      "title": "BusinessEvent",
+      "description": "Structured event extracted from supplier audio messages or operational updates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "documentId": { "type": "string", "maxLength": 128 },
+        "transactionId": { "type": "string", "maxLength": 128 },
+        "eventType": { "type": "string", "enum": ["delivery_update", "payment_update", "purchase_confirmation", "expense_report", "inventory_update", "other"] },
+        "transcript": { "type": "string", "maxLength": 20000 },
+        "language": { "type": "string", "maxLength": 40 },
+        "supplierName": { "type": "string", "maxLength": 160 },
+        "product": { "type": "string", "maxLength": 160 },
+        "quantityReceived": { "type": "number" },
+        "damagedQuantity": { "type": "number" },
+        "amount": { "type": "number" },
+        "paymentStatus": { "type": "string", "maxLength": 40 },
+        "confidence": { "type": "number" },
+        "confirmed": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "businessId", "ownerUid", "documentId", "eventType", "transcript", "confidence", "confirmed", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Discrepancy": {
+      "title": "Discrepancy",
+      "description": "Deterministic or statistical data inconsistency detected within or across business records.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "transactionId": { "type": "string", "maxLength": 128 },
+        "documentIds": { "type": "array" },
+        "type": { "type": "string", "maxLength": 80 },
+        "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "description": { "type": "string", "maxLength": 1000 },
+        "affectedFields": { "type": "array" },
+        "evidence": { "type": "string", "maxLength": 1000 },
+        "suggestedAction": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "resolutionNote": { "type": "string", "maxLength": 500 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "businessId", "ownerUid", "documentIds", "type", "severity", "description", "affectedFields", "evidence", "suggestedAction", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "ReviewAction": {
+      "title": "ReviewAction",
+      "description": "Immutable audit log entry for user reviews, field corrections, merges, and resolutions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["document", "transaction", "supplier", "discrepancy", "event"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "actorEmail": { "type": "string", "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "businessId", "ownerUid", "targetType", "targetId", "action", "summary", "actorEmail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private authenticated user profile."
+    },
+    "/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/Business" },
+      "description": "Business tenant workspace owned by a user."
+    },
+    "/businesses/{businessId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Business-scoped canonical suppliers."
+    },
+    "/businesses/{businessId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Business-scoped canonical products and price history."
+    },
+    "/businesses/{businessId}/documents/{documentId}": {
+      "schema": { "$ref": "#/entities/Document" },
+      "description": "Business-scoped uploaded documents and extracted provenance."
+    },
+    "/businesses/{businessId}/processingJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/ProcessingJob" },
+      "description": "Business-scoped processing job telemetry and error logs."
+    },
+    "/businesses/{businessId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Business-scoped unified canonical transactions."
+    },
+    "/businesses/{businessId}/businessEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/BusinessEvent" },
+      "description": "Business-scoped audio and operational business events."
+    },
+    "/businesses/{businessId}/discrepancies/{discrepancyId}": {
+      "schema": { "$ref": "#/entities/Discrepancy" },
+      "description": "Business-scoped validation discrepancies."
+    },
+    "/businesses/{businessId}/reviewActions/{actionId}": {
+      "schema": { "$ref": "#/entities/ReviewAction" },
+      "description": "Append-only business audit trail of review actions."
+    }
+  }
+}

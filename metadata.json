@@ -1,0 +1,6 @@
+{
+  "name": "BillWise",
+  "description": "Multimodal business document intelligence and analytics platform for small retailers, wholesalers, and MSMEs.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
